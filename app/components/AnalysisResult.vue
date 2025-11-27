@@ -20,14 +20,14 @@
         <ul class="space-y-2">
           <li v-for="(item, index) in data.items" :key="index" class="flex justify-between border-b border-neo-dark border-dashed pb-1">
             <span>{{ item.description }}</span>
-            <span class="font-bold">{{ item.amount }}</span>
+            <span class="font-bold">{{ formatCurrency(item.amount) }}</span>
           </li>
         </ul>
       </div>
 
       <div class="flex justify-between items-center border-t-3 border-neo-dark pt-4 text-xl font-black bg-neo-white p-2 border-3 shadow-neo-sm">
         <span>TOTAL:</span>
-        <span>{{ data.totalAmount }}</span>
+        <span>{{ formatCurrency(data.totalAmount) }}</span>
       </div>
     </div>
   </div>
@@ -42,6 +42,13 @@ defineProps<{
     items: Array<{ description: string; amount: string }>;
   }
 }>();
+
+const formatCurrency = (value: string | number | undefined) => {
+  if (!value) return '0.00';
+  // Remove currency symbols and other non-numeric chars except dot and minus
+  const num = typeof value === 'string' ? parseFloat(value.replace(/[^0-9.-]+/g, '')) : value;
+  return isNaN(num) ? value : num.toFixed(2);
+};
 </script>
 
 <style scoped>
